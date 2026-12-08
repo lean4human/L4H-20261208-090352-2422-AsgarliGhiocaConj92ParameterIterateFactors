@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-090352-2422-AsgarliGhiocaConj92ParameterIterateFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $\\alpha,\\beta\\in\\mathbb F_q$ and $\\lambda\\in\\overline{\\mathbb F}_p$, let $f_\\lambda(z)=z^d+\\lambda$. The compositional iterate $P_{n,\\alpha}(\\lambda)=f_\\lambda^{\\circ n}(\\alpha)$ is a polynomial in $\\mathbb F_q[\\lambda]$, defined by\n\n$$\nP_{0,\\alpha}(\\lambda)=\\alpha,\\qquad\nP_{n+1,\\alpha}(\\lambda)=P_{n,\\alpha}(\\lambda)^d+\\lambda.\n$$\n\nProve that for every positive integer $M$, there exist a positive integer $n$ and an irreducible $g(\\lambda)\\in\\mathbb F_q[\\lambda]$ such that\n\n$$\ng(\\lambda)\\mid P_{n,\\alpha}(\\lambda)-\\beta,\\qquad\nk=\\deg g>M,\\qquad\n\\gcd(d,q^k-1)=1.\n$$",
+          "title": "Asgarli–Ghioca Conjecture 9.2 on irreducible factors of parameter iterates",
+          "value": "The degree condition makes $z\\mapsto z^d+\\lambda$ a permutation of $\\mathbb F_{q^k}$ at each root $\\lambda$ of the factor. Thus the hit places $\\alpha$ and $\\beta$ on the same periodic cycle in that field."
+        },
+        "zh": {
+          "statement": "任取 $\\alpha,\\beta\\in\\mathbb F_q$。对 $\\lambda\\in\\overline{\\mathbb F}_p$，令 $f_\\lambda(z)=z^d+\\lambda$。复合迭代 $P_{n,\\alpha}(\\lambda)=f_\\lambda^{\\circ n}(\\alpha)$ 是 $\\mathbb F_q[\\lambda]$ 中的多项式，由下式定义。\n\n$$\nP_{0,\\alpha}(\\lambda)=\\alpha,\\qquad\nP_{n+1,\\alpha}(\\lambda)=P_{n,\\alpha}(\\lambda)^d+\\lambda.\n$$\n\n证明对每个正整数 $M$，都存在正整数 $n$ 以及不可约多项式 $g(\\lambda)\\in\\mathbb F_q[\\lambda]$，使得\n\n$$\ng(\\lambda)\\mid P_{n,\\alpha}(\\lambda)-\\beta,\\qquad\nk=\\deg g>M,\\qquad\n\\gcd(d,q^k-1)=1.\n$$",
+          "title": "Asgarli–Ghioca 关于参数迭代多项式不可约因子的猜想 9.2",
+          "value": "次数条件使 $z\\mapsto z^d+\\lambda$ 对该因子的每个根 $\\lambda$ 都在 $\\mathbb F_{q^k}$ 上给出一个置换。因此，命中条件意味着 $\\alpha$ 和 $\\beta$ 在该域中的同一个周期轨道上。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shamil Asgarli",
+          "Dragos Ghioca"
+        ],
+        "locator": "arXiv:2508.06279v2, Conjecture 9.2, §9.2, p. 31. The degree setting is at the opening of §9, p. 30. Positive compositional iterate times are defined in §1.1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Asgarli and Ghioca posed Conjecture 9.2 in arXiv:2508.06279v1 (2025), retained it in v2 and the journal version (2026), and established infinitude of unrestricted hitting parameters in Theorem 2.4.",
+        "revision": "63b990bfdd66a822c4c3280f48294d84832dcaca",
+        "sha256": "8b343fabe5e90acf21e6568a893897473e40e4d521147a0c208183e703811587"
+      },
+      "state": "preparing",
+      "target_digest": "136abd102711054d216f08351a5e80d73d88efa54048d340d7cd32ec552e9763"
+    }
+  }
 }
