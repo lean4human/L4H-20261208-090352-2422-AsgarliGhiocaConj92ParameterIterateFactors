@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$p$ be any prime and $q=p^r$ for a positive integer $r$",
+      "id": "finite-field-and-points",
+      "lean_fragment": "(F : Type) [Field F] [Fintype F]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integer that is not a power of $p$. Assume $\\gcd(d,q-1)=1$.",
+      "id": "degree-and-base-coprimality",
+      "lean_fragment": "Nat.Coprime d (q - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_{n+1,\\alpha}(\\lambda)=P_{n,\\alpha}(\\lambda)^d+\\lambda",
+      "id": "parameter-iteration",
+      "lean_fragment": "AsgarliGhioca.ParameterIterate d α n ^ d + Polynomial.X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\gcd(d,q^k-1)=1",
+      "id": "unbounded-admissible-factors",
+      "lean_fragment": "M < g.natDegree ∧ Nat.Coprime d (q ^ g.natDegree - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-63b990bfdd66a822c4c3280f48294d84832dcaca",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for irreducible factors of unbounded admissible degree in the parameter polynomials of the monomial family.",
+      "credit": "Shamil Asgarli and Dragos Ghioca posed Conjecture 9.2 in arXiv:2508.06279v1 on 8 August 2025, retained it in v2 and the journal version, and proved infinitude of hitting parameters without the degree restriction in Theorem 2.4.",
+      "motivation": "An irreducible factor of admissible degree gives a finite field in which the map is a permutation and the two marked points lie on one periodic orbit.",
+      "statement": "For $\\alpha,\\beta\\in\\mathbb F_q$ and $\\lambda\\in\\overline{\\mathbb F}_p$, let $f_\\lambda(z)=z^d+\\lambda$. The compositional iterate $P_{n,\\alpha}(\\lambda)=f_\\lambda^{\\circ n}(\\alpha)$ is a polynomial in $\\mathbb F_q[\\lambda]$, defined by\n\n$$\nP_{0,\\alpha}(\\lambda)=\\alpha,\\qquad\nP_{n+1,\\alpha}(\\lambda)=P_{n,\\alpha}(\\lambda)^d+\\lambda.\n$$\n\nProve that for every positive integer $M$, there exist a positive integer $n$ and an irreducible $g(\\lambda)\\in\\mathbb F_q[\\lambda]$ such that\n\n$$\ng(\\lambda)\\mid P_{n,\\alpha}(\\lambda)-\\beta,\\qquad\nk=\\deg g>M,\\qquad\n\\gcd(d,q^k-1)=1.\n$$",
+      "title": "Asgarli–Ghioca Conjecture 9.2 on irreducible factors of parameter iterates"
+    },
+    "zh": {
+      "contribution": "目标要求单项式参数族的迭代多项式具有次数任意大且满足互素条件的不可约因子。",
+      "credit": "Shamil Asgarli 和 Dragos Ghioca 于 2025 年 8 月 8 日在 arXiv:2508.06279v1 提出猜想 9.2。第二版和期刊版保留了该猜想。定理 2.4 证明不限制次数时的命中参数有无穷多个。",
+      "motivation": "满足次数互素条件的不可约因子给出一个有限扩域。在该域上迭代映射是置换，两点处于同一个周期轨道。",
+      "statement": "任取 $\\alpha,\\beta\\in\\mathbb F_q$。对 $\\lambda\\in\\overline{\\mathbb F}_p$，令 $f_\\lambda(z)=z^d+\\lambda$。复合迭代 $P_{n,\\alpha}(\\lambda)=f_\\lambda^{\\circ n}(\\alpha)$ 是 $\\mathbb F_q[\\lambda]$ 中的多项式，由下式定义。\n\n$$\nP_{0,\\alpha}(\\lambda)=\\alpha,\\qquad\nP_{n+1,\\alpha}(\\lambda)=P_{n,\\alpha}(\\lambda)^d+\\lambda.\n$$\n\n证明对每个正整数 $M$，都存在正整数 $n$ 以及不可约多项式 $g(\\lambda)\\in\\mathbb F_q[\\lambda]$，使得\n\n$$\ng(\\lambda)\\mid P_{n,\\alpha}(\\lambda)-\\beta,\\qquad\nk=\\deg g>M,\\qquad\n\\gcd(d,q^k-1)=1.\n$$",
+      "title": "Asgarli–Ghioca 关于参数迭代多项式不可约因子的猜想 9.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-090352-2422-AsgarliGhiocaConj92ParameterIterateFactors",
+  "review_scope": {
+    "boundary_cases": "The target includes α=β and p dividing a non-p-power d. Time n is positive and k>M is strict.",
+    "correspondence": {
+      "conclusion": "For every positive bound M there exists a positive iterate n whose parameter polynomial minus β has an irreducible factor of degree k>M with gcd(d,q^k−1)=1.",
+      "correspondence": "Evaluation of the recursive polynomial at a parameter commutes with iteration in every field extension. The same natural degree controls the strict bound and coprimality.",
+      "definitions": "The recursion starts at the constant α and applies the monomial and then adds X, the parameter variable, at every successor step.",
+      "hypotheses": "A finite field of order q and characteristic p, d ≥ 2 with d unequal to every power of p, gcd(d,q−1)=1 and arbitrary α,β in the base field.",
+      "reviewer": "site-review-IieWbADOMe09tIScZiCyaA76re25LRi_OWSdZ9hWv9E",
+      "scope": "The entire numbered Conjecture 9.2 for the family z^d + λ. The point α in the conjecture is the second starting point from the motivating construction and is arbitrary.",
+      "source_statement": "Asgarli and Ghioca, arXiv:2508.06279v2, Conjecture 9.2, §9.2, p. 31. §1.1 defines positive iteration and the opening of §9 gives the hypothesis on d."
+    },
+    "dependencies": "Mathlib on characteristic, finite cardinality, polynomials, divisibility, irreducibility, natural degree and coprimality.",
+    "domains": "F models the finite base field, Polynomial F models F_q[λ], and the original parameter values can be recovered by evaluation in the algebraic closure.",
+    "nonvacuity": "Example 9.3 supplies admissible data q=2, d=3, α=0, β=1. At n=2, the cubic X³ + X + 1 gives an admissible degree 3 factor.",
+    "preparer": "site-publication-63b990bfdd66a822c4c3280f48294d84832dcaca",
+    "reviewer": "site-review-IieWbADOMe09tIScZiCyaA76re25LRi_OWSdZ9hWv9E",
+    "source_sha256": "8b343fabe5e90acf21e6568a893897473e40e4d521147a0c208183e703811587",
+    "target_digest": "136abd102711054d216f08351a5e80d73d88efa54048d340d7cd32ec552e9763"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shamil Asgarli",
+      "Dragos Ghioca"
+    ],
+    "locator": "arXiv:2508.06279v2, Conjecture 9.2, §9.2, p. 31. The degree setting is at the opening of §9, p. 30. Positive compositional iterate times are defined in §1.1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Asgarli and Ghioca posed Conjecture 9.2 in arXiv:2508.06279v1 (2025), retained it in v2 and the journal version (2026), and established infinitude of unrestricted hitting parameters in Theorem 2.4.",
+    "revision": "63b990bfdd66a822c4c3280f48294d84832dcaca",
+    "sha256": "8b343fabe5e90acf21e6568a893897473e40e4d521147a0c208183e703811587"
+  },
+  "source_digest": "8b343fabe5e90acf21e6568a893897473e40e4d521147a0c208183e703811587",
+  "sources": {
+    "README.md": {
+      "sha256": "8b343fabe5e90acf21e6568a893897473e40e4d521147a0c208183e703811587"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.CharP.Defs\nimport Mathlib.Algebra.Polynomial.Degree.Defs\nimport Mathlib.Data.Fintype.Card\n\n/-- The polynomial in the parameter `X` obtained after `n` iterations of\n`z ↦ z ^ d + X` starting from `α`. -/\nnoncomputable def AsgarliGhioca.ParameterIterate {F : Type} [Field F] (d : ℕ) (α : F) :\n    ℕ → Polynomial F\n  | 0 => Polynomial.C α\n  | n + 1 => AsgarliGhioca.ParameterIterate d α n ^ d + Polynomial.X\n\n/-- Asgarli–Ghioca, Conjecture 9.2. Here `F` is the base field of\ncardinality `q` and characteristic `ringChar F`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Fintype F] (d : ℕ), 2 ≤ d →\n    (∀ e : ℕ, d ≠ ringChar F ^ e) →\n    let q := Fintype.card F\n    Nat.Coprime d (q - 1) →\n    ∀ (α β : F) (M : ℕ), 0 < M →\n      ∃ (n : ℕ), 0 < n ∧\n        ∃ g : Polynomial F, Irreducible g ∧\n          g ∣ AsgarliGhioca.ParameterIterate d α n - Polynomial.C β ∧\n          M < g.natDegree ∧ Nat.Coprime d (q ^ g.natDegree - 1)\n",
+    "state": "preparing",
+    "target_digest": "136abd102711054d216f08351a5e80d73d88efa54048d340d7cd32ec552e9763"
+  },
+  "target_id": "proposition"
+}
