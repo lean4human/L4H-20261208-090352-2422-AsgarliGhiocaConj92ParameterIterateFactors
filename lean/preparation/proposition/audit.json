@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fields of prime order and coincident marked points are included.",
+      "clause": "finite-field-and-points",
+      "conclusion": "The output remains a polynomial over the same field F.",
+      "definitions": "Fintype.card F gives q and ringChar F gives p. FiniteField.card relates them, and finite field models realize every prime power.",
+      "dependencies": "Mathlib finite fields, characteristic and cardinality.",
+      "hypotheses": "The Field and Fintype instances give a nontrivial finite field.",
+      "nonvacuity": "F = F₂ and α = 0, β = 1 are allowed.",
+      "quantifiers": "The field of order q ranges over all prime powers and α and β range independently over its elements.",
+      "scope_and_credit": "Shamil Asgarli and Dragos Ghioca, arXiv:2508.06279v2, Conjecture 9.2 on p. 31, with §§1.1 and 9 and the recurrence in §§9.1–9.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses permit p dividing d when d has a nontrivial factor distinct from p.",
+      "clause": "degree-and-base-coprimality",
+      "conclusion": "The field and d used for this hypothesis are the same ones used in the factor condition.",
+      "definitions": "Nat.Coprime expresses that the natural-number gcd equals one.",
+      "dependencies": "Mathlib Nat.Coprime, natural powers and ringChar.",
+      "hypotheses": "The preceding Lean hypotheses require 2 ≤ d and d ≠ (ringChar F)^e for every e.",
+      "nonvacuity": "For q = 2 and d = 3 the base condition is gcd(3, 1) = 1.",
+      "quantifiers": "The exponent d is arbitrary subject to the v2 §9 degree setting and base coprimality.",
+      "scope_and_credit": "Shamil Asgarli and Dragos Ghioca, arXiv:2508.06279v2, Conjecture 9.2 on p. 31, with §§1.1 and 9 and the recurrence in §§9.1–9.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero initializes the recursion. The factor witness uses time at least one.",
+      "clause": "parameter-iteration",
+      "conclusion": "The expression in the factor test is exactly Pₙ,α − β in the parameter variable.",
+      "definitions": "The recursion begins at C α and its successor applies z ↦ z^d + X in the parameter ring.",
+      "dependencies": "Mathlib Polynomial.C, Polynomial.X and polynomial evaluation in extension fields.",
+      "hypotheses": "The degree assumption 2 ≤ d yields the stated polynomial degree d^(n−1) at positive time.",
+      "nonvacuity": "At n = 1 the polynomial is C(α^d) + X and has degree 1.",
+      "quantifiers": "The parameter is an indeterminate over F. Evaluating at an algebraic parameter gives the compositional iterate there.",
+      "scope_and_credit": "Shamil Asgarli and Dragos Ghioca, arXiv:2508.06279v2, Conjecture 9.2 on p. 31, with §§1.1 and 9 and the recurrence in §§9.1–9.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive integer bounds are cofinal among all positive bounds. A monic representative can be obtained by scaling by a unit.",
+      "clause": "unbounded-admissible-factors",
+      "conclusion": "The degrees of admissible irreducible factors are unbounded for the given F, d, α and β.",
+      "definitions": "Irreducible and divisibility are in Polynomial F. Natural degree agrees with the usual degree of an irreducible factor.",
+      "dependencies": "Mathlib Irreducible, divisibility, Polynomial.natDegree and Nat.Coprime.",
+      "hypotheses": "The factor divides the parameter iterate minus C β. The strict degree bound and degree coprimality apply to that same factor.",
+      "nonvacuity": "For q = 2, d = 3, α = 0, β = 1, M = 1 and n = 2 the cubic X³ + X + 1 is irreducible because it has no root in F₂, and gcd(3, 2³ − 1) = 1.",
+      "quantifiers": "Every positive M admits a positive n and an irreducible factor g. The witness n may vary with M and the other data.",
+      "scope_and_credit": "Shamil Asgarli and Dragos Ghioca, arXiv:2508.06279v2, Conjecture 9.2 on p. 31, with §§1.1 and 9 and the recurrence in §§9.1–9.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eec8c6c480efd45d2a176c89d7ca3b6f7a4a9c8339a6b18d56a874d801371bc0",
+  "repository": "lean4human/L4H-20261208-090352-2422-AsgarliGhiocaConj92ParameterIterateFactors",
+  "reviewer_operation": "site-review-IieWbADOMe09tIScZiCyaA76re25LRi_OWSdZ9hWv9E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the numbered conjecture in arXiv v1 and v2 and the journal version. The scope comes from the formal Conjecture 9.2 together with the opening of §9 and the positive-time convention in §1.1. Both translations and the frozen Lean target preserve the base field, the two independent marked points, the degree hypotheses, the parameter-polynomial recursion, the positive quantifiers, and both conditions on the same factor degree. The frozen target elaborated independently with Lean 4.35.0 and the repository's pinned Mathlib revision.",
+  "source_digest": "8b343fabe5e90acf21e6568a893897473e40e4d521147a0c208183e703811587",
+  "target_id": "proposition"
+}
